@@ -1,0 +1,15 @@
+version: '3.8'  # 
+
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-contrib  
+    restart: unless-stopped       
+    ports:
+      - "4317:4317"               
+      - "4433:4433"               
+    volumes:
+      - D:\MyDocs\HDFCBank\Work\adot-config.yaml:/etc/otelcol-contrib/config.yaml:ro  
+    command:
+      - --config=/etc/otelcol-contrib/config.yaml
+  

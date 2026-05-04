@@ -1,0 +1,25 @@
+receivers:
+  awsfirehose:
+    endpoint: 0.0.0.0:4433
+    record_type: cwmetrics
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317         
+
+processors:
+  batch:
+
+exporters:
+  debug:
+    verbosity: detailed
+  awsxray:
+  otlphttp/metrics:
+    endpoint: https://otlp.eu01.nr-data.net:443
+    
+service:
+  pipelines:
+    metrics:
+      receivers: [awsfirehose, otlp]
+      processors: [batch]
+      exporters: [debug, otlphttp/metrics]

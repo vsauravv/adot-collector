@@ -1,0 +1,18 @@
+region: eu-north-1
+delay_seconds: 60
+
+metrics:
+  - aws_namespace: AWS/EC2
+    aws_metric_name: CPUUtilization
+    aws_dimensions: [InstanceId]
+    aws_dimension_select:
+      InstanceId: ["i-00235728caebd3824"]
+    aws_statistics: [Average]
+
+  - aws_namespace: AWS/EC2
+    aws_metric_name: MemoryUtilization
+    aws_dimensions: [InstanceId]
+    aws_dimension_select:
+      InstanceId: ["i-00235728caebd3824"]
+    aws_statistics: [Average]
+    delay_seconds: 120

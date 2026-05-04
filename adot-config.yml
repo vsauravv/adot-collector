@@ -1,0 +1,25 @@
+receivers:
+   prometheus:
+    config:
+      scrape_configs:
+        - job_name: ec2-metrics
+          scrape_interval:  1m
+          static_configs:
+            - targets: ['0.0.0.0:8888']
+
+processors:
+  batch:
+
+exporters:
+  debug:
+    verbosity: detailed
+  awsxray:
+  otlphttp/metrics:
+    endpoint: https://otlp.eu01.nr-data.net:443
+    
+service:
+  pipelines:
+    metrics:
+      receivers: [prometheus]
+      processors: [batch]
+      exporters: [debug, otlphttp/metrics]

@@ -1,0 +1,28 @@
+docker run -d \
+--name cloudwatch-exporter \
+--restart unless-stopped \
+-p 9106:9106 \
+-v /opt/cloudwatch-exporter/config.yaml:/config/config.yaml \
+quay.io/prometheus/cloudwatch-exporter:latest
+
+curl http://localhost:9106/metrics
+curl http://localhost:9106/metrics | grep aws_
+
+Reference: https://aws-otel.github.io/docs/setup/build-collector-as-rpm
+
+Start/Restart OTel Collector:
+
+sudo systemctl stop aws-otel-collector.service
+
+sudo /opt/aws/aws-otel-collector/bin/aws-otel-collector-ctl \
+-c /etc/otelcol/config.yaml -a start
+
+Validation:
+
+# Scraping logs
+sudo tail -n 100 /var/log/amazon/aws-otel-collector/aws-otel-collector.log \
+| grep -i "scrape\|prometheus\|cloudwatch-exporter"
+
+# Export logs
+sudo tail -n 100 /var/log/amazon/aws-otel-collector/aws-otel-collector.log \
+| grep -i "export\|error\|success\|metrics"
